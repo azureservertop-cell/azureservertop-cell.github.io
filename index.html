@@ -92,19 +92,27 @@ footer{color:var(--muted);font-size:.85rem;margin-top:48px}
 
 <section class="card" id="spending">
   <h3>AI Spending Secretary</h3>
-  <div class="meta">Capstone, Fanshawe College · Fall 2026 · Backend, OCR and ML lead (with Zhixi Ye, frontend)</div>
-  <p>A local-first app that turns receipt photos, e-mails and bank statements into an item-level ledger and gives advice before a purchase, such as noticing an item is already owned.</p>
+  <div class="meta">Capstone, Fanshawe College · Sep – Dec 2026 · Backend, OCR and ML lead (with Zhixi Ye, frontend) · Python, FastAPI, PyTorch, ONNX Runtime, PaddleOCR, LoRA, React</div>
+  <p>A bank statement says "COSTCO 187.42" and nothing more; the item detail lives on paper receipts, phone photos and order e-mails. This app collects all of them, reads every receipt into an item-level ledger, checks that items plus tax add up to the printed total, matches each bank payment to its receipt, and then helps the user look back, plan ahead with live prices, and ask "should I buy this?" before a purchase. Deployed with per-user login on a self-hosted server and usable from a phone browser.</p>
   <div class="stats">
-    <div class="stat"><b>64 / 64</b><span>receipts kept, 0/88 false keeps on a 152-photo album</span></div>
-    <div class="stat"><b>2/16 → 11/16</b><span>consistent readings after LoRA fine-tuning Qwen3-1.7B</span></div>
-    <div class="stat"><b>258</b><span>automated backend tests in CI</span></div>
+    <div class="stat"><b>64 / 64</b><span>receipts kept, 0/88 false keeps on a real 152-photo album</span></div>
+    <div class="stat"><b>0.563 s → 0.005 s</b><span>per photo for the on-device receipt gate</span></div>
+    <div class="stat"><b>59 → 136 / 136</b><span>dark and blurry receipts recovered by degradation augmentation</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>2/16 → 11/16</b><span>arithmetic-consistent readings after LoRA fine-tuning Qwen3-1.7B</span></div>
+    <div class="stat"><b>15 / 16</b><span>stores identified by the fine-tuned model (rules: 9/16)</span></div>
+    <div class="stat"><b>2.5×</b><span>faster reading by reusing the screening OCR, identical output</span></div>
   </div>
   <ul>
-    <li>Three-stage receipt cascade: MobileNetV3 image gate in ONNX (5 ms per photo), PaddleOCR, and a TF-IDF classifier for partial receipts.</li>
-    <li>Privacy tiers: fully offline, cloud on OCR text only with payment lines removed, or a local LLM served by Ollama.</li>
-    <li>Four Scrum sprints, 29 user stories in Jira, numbered reproducible experiments for every technical choice.</li>
+    <li><b>Recall-first detection cascade.</b> A MobileNetV3-Small image gate (ONNX, 3.8 MB) runs on the user's own PC so everyday photos never leave it; PaddleOCR and a character n-gram TF-IDF classifier then confirm receipts, including the top half of a long receipt shot in two photos (fragments kept 239/378 → 377/378). The threshold sits one log-odd below the weakest validation receipt, and mirroring is deliberately left out of augmentation because mirrored text is never a real receipt.</li>
+    <li><b>OCR chosen by experiment.</b> PaddleOCR beat Tesseract on hand-transcribed receipts (items read 38/41 vs 35/41); PP-OCRv6 tiny screens 4× faster than v4 mobile; int8 quantization was measured and rejected (slower on our CPUs, 33/55 receipts still readable).</li>
+    <li><b>Rules vs a fine-tuned small LLM.</b> Hand-written rules served as the first teacher: only readings whose arithmetic checked out became labels. Added CORD and WildReceipt, then 3,000 synthetic receipts aimed at observed failures (store name not on line 1, bottle deposits, tips after tax). Item precision/recall reached 0.94/0.96 on 16 held-out receipts. The model is ~70× slower than rules, so the shipped app lets the AI read first and accepts a reading only when items + tax = total.</li>
+    <li><b>Auditable AI.</b> The arithmetic identity is a verifier, not a parser, and failing receipts go to the user. "Should I buy" verdicts come from the user's own data (already owned, bought too recently, over budget); the model identifies the product and explains. The tool-using assistant (GPT-4.1 with web search; a local Qwen3-8B via Ollama also supported) only proposes changes, and nothing is saved until the user presses the button.</li>
+    <li><b>Product and engineering.</b> Bank reconciliation by amount and date, refunds matched to returns, budgets, plans whose every line is priced by a live web search, family groups, English and Chinese UI. Four Scrum sprints (29 user stories, 120 points in Jira), a numbered reproducible experiment for every technical choice (E2–E14), GitHub Actions CI with tests and dependency audits, and a security review adding host/origin checks and upload limits.</li>
   </ul>
-  <div class="tags"><span class="tag">FastAPI</span><span class="tag">React / TypeScript</span><span class="tag">ONNX Runtime</span><span class="tag">OCR</span><span class="tag">LoRA</span></div>
+  <p style="font-size:.9em;opacity:.8">Test sets are small (152 photos, 16 held-out receipts for the language model) and partly overlap with tuning data, so these numbers are optimistic; a larger unseen benchmark from several users and regions is the next step.</p>
+  <div class="tags"><span class="tag">Computer vision</span><span class="tag">OCR</span><span class="tag">LoRA fine-tuning</span><span class="tag">LLM agents</span><span class="tag">FastAPI</span><span class="tag">React / TypeScript</span><span class="tag">ONNX Runtime</span><span class="tag">Privacy by design</span></div>
   <!--CAPSTONE_REPORT-->
 </section>
 
@@ -128,7 +136,7 @@ footer{color:var(--muted);font-size:.85rem;margin-top:48px}
   <p>Diagnosed a device reboot loop with a 250 ms USB monitoring script and firmware logs, and proposed firmware fixes. <a href="https://github.com/Dominocs/Project_Cymple/issues/5">View the issue</a>.</p>
 </section>
 
-<footer>Last updated November 2026.</footer>
+<footer>Last updated December 2026.</footer>
 </div>
 </body>
 </html>
