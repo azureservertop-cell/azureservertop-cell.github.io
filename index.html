@@ -45,24 +45,6 @@ footer{color:var(--muted);font-size:.85rem;margin-top:48px}
 
 <h2>Projects</h2>
 
-<section class="card" id="sts2">
-  <h3>Reinforcement Learning Agent for Slay the Spire 2</h3>
-  <div class="meta">Personal project · Oct 2026 – present · Python, PyTorch, C#</div>
-  <p>An agent that plays complete runs of a deck-building roguelike (about 50 floors and hundreds of decisions per run) without hand-written expert rules, trained on a single desktop PC.</p>
-  <div class="stats">
-    <div class="stat"><b>0% → 24.4%</b><span>single-attempt win rate, 300 fixed seeds</span></div>
-    <div class="stat"><b>36.8% → 64.5%</b><span>agreement with human play after pre-training</span></div>
-    <div class="stat"><b>22,108</b><span>human replays mined for pre-training</span></div>
-  </div>
-  <ul>
-    <li>AlphaZero-style system: information-set MCTS that never peeks at the draw order, a 9.1M-parameter policy-value network, and a PPO network for routing, card rewards, shops and rest sites.</li>
-    <li>Diagnosed why an earlier 22.8M-parameter Transformer + PPO agent showed ~60% training win rate but only 12% in real evaluation, and replaced it.</li>
-    <li>Strict evaluation: automated 300-seed tests every 4 hours and seed-paired ablations (search budget, PUCT vs Gumbel, value pricing).</li>
-  </ul>
-  <div class="tags"><span class="tag">Reinforcement learning</span><span class="tag">MCTS</span><span class="tag">PPO</span><span class="tag">PyTorch</span><span class="tag">C# / .NET</span></div>
-  <a class="btn" href="reports/STS2_RL_Agent_Report.pdf">Read the full report (PDF)</a>
-</section>
-
 <section class="card" id="fkub">
   <h3>FKUB: On-Device Offer Evaluator for Delivery Couriers</h3>
   <div class="meta">Personal project · Nov 2026 – present · Kotlin, Jetpack Compose, Android Accessibility API, ML Kit</div>
@@ -114,6 +96,24 @@ footer{color:var(--muted);font-size:.85rem;margin-top:48px}
   <p style="font-size:.9em;opacity:.8">Test sets are small (152 photos, 16 held-out receipts for the language model) and partly overlap with tuning data, so these numbers are optimistic; a larger unseen benchmark from several users and regions is the next step.</p>
   <div class="tags"><span class="tag">Computer vision</span><span class="tag">OCR</span><span class="tag">LoRA fine-tuning</span><span class="tag">LLM agents</span><span class="tag">FastAPI</span><span class="tag">React / TypeScript</span><span class="tag">ONNX Runtime</span><span class="tag">Privacy by design</span></div>
   <a class="btn" href="reports/AI_Spending_Secretary_Report.pdf">Read the full report (PDF)</a>
+</section>
+
+<section class="card" id="sts2">
+  <h3>Reinforcement Learning Agent for Slay the Spire 2</h3>
+  <div class="meta">Personal project · Oct 2026 – present · Python, PyTorch, C#</div>
+  <p>An agent that plays complete runs of a deck-building roguelike (about 50 floors and hundreds of decisions per run) without hand-written expert rules, trained on a single desktop PC.</p>
+  <div class="stats">
+    <div class="stat"><b>0% → 24.4%</b><span>single-attempt win rate, 300 fixed seeds</span></div>
+    <div class="stat"><b>36.8% → 64.5%</b><span>agreement with human play after pre-training</span></div>
+    <div class="stat"><b>22,108</b><span>human replays mined for pre-training</span></div>
+  </div>
+  <ul>
+    <li>AlphaZero-style system: information-set MCTS that never peeks at the draw order, a 9.1M-parameter policy-value network, and a PPO network for routing, card rewards, shops and rest sites.</li>
+    <li>Diagnosed why an earlier 22.8M-parameter Transformer + PPO agent showed ~60% training win rate but only 12% in real evaluation, and replaced it.</li>
+    <li>Strict evaluation: automated 300-seed tests every 4 hours and seed-paired ablations (search budget, PUCT vs Gumbel, value pricing).</li>
+  </ul>
+  <div class="tags"><span class="tag">Reinforcement learning</span><span class="tag">MCTS</span><span class="tag">PPO</span><span class="tag">PyTorch</span><span class="tag">C# / .NET</span></div>
+  <a class="btn" href="reports/STS2_RL_Agent_Report.pdf">Read the full report (PDF)</a>
 </section>
 
 <section class="card" id="eurosat">
